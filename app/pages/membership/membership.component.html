@@ -1,0 +1,93 @@
+<!-- <section class="slider">
+  <div class="slider-wrapper">
+    <img src="assets/frame.png" alt="Slide 1">
+  </div>
+</section> -->
+<section class="slider">
+  <div class="slider-wrapper">
+    <img src="assets/frame.png" alt="Slide 1">
+    <div class="slider-text">
+      Bunny Models Membership
+    </div>
+  </div>
+</section>
+<section class="philosophy-container">
+     <h2>Blog</h2>
+  <div class="footer-gradient-line"></div>
+
+   <div class="blog-card-container">
+
+    <div class="blog-card" *ngFor="let card of blogCards">
+      <div class="icon-text-row">
+         <img [src]="card.image" alt="{{ card.title }}" class="watch-icon"><br>
+        <h3>{{ card.title }}</h3>
+      </div>
+      <p>{{ card.description }}</p>
+    </div>
+
+  </div>
+
+
+     <h2>How it work</h2>
+  <div class="footer-gradient-line"></div>
+
+   <div class="work-card-container">
+
+    <div class="work-card" *ngFor="let card of workCards">
+      <div class="icon-text-row">
+         <p class="number">{{card.number}}</p>
+        <h3>{{ card.title }}</h3>
+      </div>
+      <p>{{ card.description }}</p>
+    </div>
+
+  </div>
+
+  <div class="contact-container">
+
+    <div class="from-contact">
+ <h2>Enter your email below to become a member</h2>
+  <div class="footer-gradient-line"></div>
+
+
+   <!-- Email Input -->
+    <div class="input-group">
+      <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v.217l-8 4.8-8-4.8V4z"/>
+        <path d="M0 4.697v7.104l5.803-3.483L0 4.697zM6.761 8.83l-6.761 4.062V12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.108l-6.761-4.062-1.239.743-1.239-.743zM16 4.697l-5.803 3.624L16 11.801V4.697z"/>
+      </svg>
+      <input type="email" placeholder="Email Address">
+    </div>
+
+    <!-- Full Name Input -->
+    <div class="input-group">
+       <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+      </svg>
+      <input type="text" placeholder="Full Name (Optional)">
+    </div>
+
+    <!-- Mobile Number Input -->
+    <div class="input-group">
+       <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M3 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3zm0 1h10v12H3V2zm5 2a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0v-6A.5.5 0 0 1 8 4z"/>
+      </svg>
+      <input type="tel" placeholder="Mobile Number (Optional)">
+    </div>
+
+    <!-- Checkbox -->
+    <div class="checkbox-group">
+      <input type="checkbox" id="terms">
+      <label for="terms">
+        I agree to the terms and conditions and privacy policy
+      </label>
+    </div>
+
+    <!-- Submit Button -->
+    <button class="request-btn">Request Membership Access</button>
+    </div>
+
+  </div>
+
+
+</section>

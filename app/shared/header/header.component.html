@@ -1,0 +1,80 @@
+<!-- Desktop Header -->
+<header class="navbar desktop-navbar">
+  <div class="nav-left">
+    <img src="assets/logo.png" alt="Logo" class="icon">
+  </div>
+  <div class="nav-center">
+    <img src="assets/logofull.png" alt="Full Logo" class="full-logo">
+  </div>
+  <div class="nav-right">
+  <!-- Eye Icon -->
+<img src="assets/icon4.png" alt="Eye Icon" class="icon" (click)="togglePopup()" />
+
+<!-- Access PIN Popup -->
+<div class="access-popup-overlay" *ngIf="showPopup" (click)="closePopup()"></div>
+
+<div class="access-popup" [class.open]="showPopup">
+  <div class="popup-content" (click)="$event.stopPropagation()">
+    <span class="close-btn" (click)="closePopup()">&times;</span>
+    <h4>Enter Your Access PIN</h4>
+    <p>Enter the 6-digit code you received on WhatsApp <br>to view exclusive content.</p>
+
+    <div class="pin-inputs">
+      <input type="text" maxlength="1" *ngFor="let box of boxes">
+    </div>
+
+    <button class="verify-btn">Verify</button>
+    <p class="whatsapp-link">
+      Didn’t get your PIN?
+      <a href="https://wa.me/yourwhatsapplink" target="_blank"><u>Contact us on WhatsApp</u></a>
+    </p>
+  </div>
+</div>
+
+    <!-- <img src="assets/icon1.png" alt="User Icon" class="icon" (click)="goToProfile()"> -->
+    <img src="assets/icon2.png" alt="Call Icon" class="icon" (click)="goToLogin()">
+    <img src="assets/icon3.png" alt="Menu Icon" class="icon" (click)="toggleMenu()">
+  </div>
+</header>
+
+<!-- Desktop Side Menu -->
+<nav class="side-menu desktop-side-menu" [class.open]="menuOpen">
+  <div class="menu-header">
+    <span (click)="toggleMenu()" class="close">&times;</span>
+  </div>
+  <ul>
+    <li (click)="goToPhilosophy()">Philosophy</li>
+    <li>Application</li>
+    <li (click)="goToBlog()">Blog</li>
+    <li (click)="gotoFAQ()">FAQ</li>
+    <li (click)="gotoContact()">Contact Us</li>
+  </ul>
+</nav>
+
+<!-- Mobile Header -->
+<header class="navbar mobile-navbar">
+  <div class="nav-left">
+    <img *ngIf="!menuOpen" src="assets/icon3.png" alt="Menu Icon" class="icon hamburger" (click)="toggleMenu()">
+    <span *ngIf="menuOpen" class="icon close-icon" (click)="toggleMenu()">&times;</span>
+  </div>
+
+  <div class="nav-center">
+    <img src="assets/logo.png" alt="Small Logo" class="small-logo">
+  </div>
+
+  <div class="nav-right">
+    <img src="assets/icon1.png" alt="User Icon" class="icon" (click)="goToProfile()">
+    <img src="assets/icon2.png" alt="Call Icon" class="icon">
+  </div>
+</header>
+
+<!-- Mobile Side Menu -->
+<nav class="side-menu mobile-side-menu" [class.open]="menuOpen">
+  <ul>
+    <li (click)="goToPhilosophy()">Philosophy</li>
+    <li>Application</li>
+    <li (click)="goToBlog()">Blog</li>
+    <li (click)="gotoFAQ()">FAQ</li>
+    <li  (click)="gotoContact()">Contact Us</li>
+  </ul>
+</nav>

@@ -1,0 +1,79 @@
+<div class="profile-container">
+  <!-- Left side: main image + thumbnails -->
+  
+  <div class="profile-left">
+    <div class="main-image">
+       <img [src]="mainImage" alt="Model Main">
+    </div>
+    <div class="thumbnails">
+      <img src="https://picsum.photos/id/1011/606/907" alt="Thumb 1" (click)="setMainImage('https://picsum.photos/id/1011/606/907')">
+      <img src="https://picsum.photos/id/1011/606/907" alt="Thumb 2" (click)="setMainImage('https://picsum.photos/id/1011/606/907')">
+      <img src="https://picsum.photos/id/1011/606/907" alt="Thumb 3" (click)="setMainImage('https://picsum.photos/id/1011/606/907')">
+      <img src="https://picsum.photos/id/1011/606/907" alt="Thumb 4" (click)="setMainImage('https://picsum.photos/id/1011/606/907')">
+    </div>
+  </div>
+
+  <!-- Right side: profile info -->
+  <div class="profile-right">
+    <h2>{{ model.name }}</h2>
+    <div class="footer-gradient-line"></div>
+    <div class="info-row" *ngFor="let item of profileInfo">
+      <span class="label">{{ item.label }}</span>
+      <span class="value">{{ item.value }}</span>
+    </div>
+
+    <div class="meeting-info" *ngFor="let meeting of meetings">
+      <h2>{{ meeting.type }}</h2>
+      
+    <div class="footer-gradient-line"></div>
+      <div class="info-row" *ngFor="let row of meeting.data">
+        <span class="label">{{ row.time }}</span>
+        <span class="value">{{ row.price }} Euro</span>
+      </div>
+    </div>
+
+    <h2>For Booking</h2>
+   <div style="display: flex; justify-content: center;">
+  <button class="whatsapp-btn">
+    Whatsapp Now
+    <img src="assets/whatsapp-icon.png" alt="WhatsApp">
+  </button>
+</div>
+
+  </div>
+</div>
+
+
+<section class="model-gallery">
+  <h2 class="gallery-title">Model Gallery</h2>
+  <div class="gallery-row">
+    <div class="gallery-item">
+      <img src="https://picsum.photos/277/356?random=1" alt="Model 1">
+      <div class="gallery-info">
+        <span class="model-name">Model 1</span>
+        <span class="country">London</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://picsum.photos/277/356?random=2" alt="Model 2">
+      <div class="gallery-info">
+        <span class="model-name">Model 2</span>
+        <span class="country">Paris</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://picsum.photos/277/356?random=3" alt="Model 3">
+      <div class="gallery-info">
+        <span class="model-name">Model 3</span>
+        <span class="country">New York</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://picsum.photos/277/356?random=4" alt="Model 4">
+      <div class="gallery-info">
+        <span class="model-name">Model 4</span>
+        <span class="country">London</span>
+      </div>
+    </div>
+  </div>
+</section>

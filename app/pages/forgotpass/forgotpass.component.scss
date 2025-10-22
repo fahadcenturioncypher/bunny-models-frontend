@@ -1,0 +1,288 @@
+$primary-color: #8c8c8c;
+$bg-color: #0f0f0f;
+$card-color: #1a1a1a;
+$text-color: #ffffff;
+
+    .footer-gradient-line {
+      width: 100%;
+      height: 1px;
+      margin-bottom: 3%;
+      background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(255, 255, 255, 0.7) 50%,
+        rgba(0, 0, 0, 1) 100%
+      );
+    }
+.login-container {
+  display: flex;
+  height: 100vh; // full equal height
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; // ✅ no scroll on desktop
+  background-color: $bg-color;
+  color: $text-color;
+
+  .login-left {
+    flex: 1;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .logo-card {
+      text-align: center;
+      max-width: 300px; // ✅ smaller width for logo area
+
+      .logo {
+        width: 80px;
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        font-size: 20px;
+        color: $primary-color;
+        font-weight: 400;
+      }
+    }
+  }
+
+  .login-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .login-card {
+    padding: 40px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 360px;
+
+    h2 {
+  font-family: 'Aileron', sans-serif; /* make sure Aileron is imported */
+  font-weight: 400;
+  font-style: normal; /* "Regular" → normal */
+  font-size: 18px;
+  line-height: 16px;
+  letter-spacing: 9.38%; /* Angular/SCSS supports percentage for letter-spacing */
+  color: #808080;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 18px;
+
+      .icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 14px;
+        color: #aaa;
+      }
+
+      input {
+        width: 100%; // ✅ make input full width (same as button)
+        padding: 12px 15px 12px 38px;
+        border-radius: 8px;
+        border: 1px solid #333;
+        background-color: #0f0f0f;
+        color: $text-color;
+        outline: none;
+        font-size: 14px;
+        box-sizing: border-box; // ✅ ensures padding doesn’t increase width
+
+        &:focus {
+          border-color: $primary-color;
+        }
+      }
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+
+      a {
+        color: $primary-color;
+        text-decoration: none;
+        font-size: 13px;
+        opacity: 0.8;
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
+
+    button {
+      width: 100%; // ✅ matches input width
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background-color: $primary-color;
+      color: #000;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s ease;
+
+      &:hover {
+        background-color: lighten($primary-color, 5%);
+      }
+    }
+  }
+}
+
+}
+/* OTP section container */
+.otp-section {
+  h2 {
+    margin-bottom: 10px;
+    font-size: 24px;
+  }
+
+  .timer {
+    margin-bottom: 15px;
+    color: #555;
+    font-weight: bold;
+  }
+
+  .otp-boxes {
+    display: flex;
+    justify-content: flex-start; /* align left */
+    gap: 10px;                   /* space between boxes */
+    margin-bottom: 15px;
+  }
+
+  .otp-input {
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    font-size: 24px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    background-color: transparent; /* make background transparent */
+    color: #000;                   /* text color */
+    transition: 0.2s;
+  }
+
+  .otp-input:focus {
+    border-color: #787878;
+    box-shadow: 0 0 5px rgba(100, 100, 100, 0.5);
+    background-color: transparent;
+  }
+
+  .resend {
+    margin-bottom: 20px;
+    color: #B3B3B3;
+    cursor: pointer;
+  }
+
+  button {
+    padding: 10px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #007bff;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    background-color: #0056b3;
+  }
+}
+
+
+/* ✅ Tablet */
+@media (max-width: 1024px) {
+  .login-container {
+    flex-direction: column;
+    height: auto;
+    overflow: auto; // allow scroll only on smaller screens
+      height: 100vh;
+  }
+
+  .login-left {
+    padding: 40px 0;
+     height: 100%;
+  }
+
+  .login-right {
+    padding: 30px 0;
+     height: 100%;
+  }
+}
+
+/* ✅ Mobile */
+@media (max-width: 600px) {
+  .login-card {
+    max-width: 100%;
+    padding: 25px;
+  }
+
+  .logo {
+    width: 70px;
+  }
+
+  h1,
+  h2 {
+    font-size: 18px;
+  }
+
+  input {
+    padding: 10px 12px 10px 36px;
+  }
+
+  button {
+    padding: 10px;
+  }
+}
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+    height: 100vh; /* Ensure full height in mobile */
+  }
+
+  .login-left, 
+  .login-right {
+    height: 50vh; /* Equal halves vertically */
+  }
+}
+
+/* OTP section responsive for mobile */
+@media (max-width: 600px) {
+  .otp-section {
+    .otp-boxes {
+      gap: 8px;          // slightly smaller gap on mobile
+    }
+
+    .otp-input {
+      width: 25px;       // smaller input boxes
+      height: 25px;
+      font-size: 20px;   // smaller font inside box
+    }
+
+    .resend {
+      font-size: 12px;   // smaller resend text
+    }
+
+    button {
+      width: 100%;
+      padding: 8px 0;    // smaller button
+      font-size: 14px;
+    }
+
+    .timer {
+      font-size: 14px;   // smaller timer text
+    }
+
+    h2 {
+      font-size: 20px;   // smaller heading
+    }
+  }
+}
